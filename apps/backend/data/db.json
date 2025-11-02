@@ -1,0 +1,77 @@
+{
+  "availability": [
+    {
+      "id": "2812ad4d-8418-4a00-8fd8-6674da894de6",
+      "date": "2025-11-03",
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "createdAt": "2025-11-02T12:14:58.023Z"
+    },
+    {
+      "id": "57a74476-0b92-41ea-bbe6-d28cb083fd78",
+      "date": "2025-11-04",
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "createdAt": "2025-11-02T12:25:48.451Z"
+    },
+    {
+      "id": "f30a9954-2571-45ba-a7c1-700d026e54c4",
+      "date": "2025-11-07",
+      "startTime": "12:00",
+      "endTime": "17:00",
+      "createdAt": "2025-11-02T13:13:56.613Z"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "6514e6a1-e3bb-4366-a5f8-08ac9a806b73",
+      "slotId": "59cf1815-4a9b-48bf-ab2c-35861e19e1eb",
+      "segmentStartTime": "10:00",
+      "segmentEndTime": "10:30",
+      "patientName": "Test Patient",
+      "patientPhone": "+123456789",
+      "createdAt": "2025-11-02T12:12:52.816Z",
+      "status": "Completed"
+    },
+    {
+      "id": "b8b05738-add0-42fb-80fa-2ebb0b49a3f4",
+      "slotId": "2812ad4d-8418-4a00-8fd8-6674da894de6",
+      "segmentStartTime": "15:00",
+      "segmentEndTime": "15:30",
+      "patientName": "Jane",
+      "patientPhone": "+1 555 123 4567",
+      "createdAt": "2025-11-02T12:15:12.329Z",
+      "status": "No-show"
+    },
+    {
+      "id": "aa1ff1c0-fc7c-4438-ac04-be9f164d9eaf",
+      "slotId": "2812ad4d-8418-4a00-8fd8-6674da894de6",
+      "segmentStartTime": "11:30",
+      "segmentEndTime": "12:00",
+      "patientName": "Jane",
+      "patientPhone": "+1 555 123 4567",
+      "createdAt": "2025-11-02T12:25:06.537Z",
+      "status": "Scheduled"
+    },
+    {
+      "id": "ce662d74-517a-4c74-a546-104f3daafcc5",
+      "slotId": "57a74476-0b92-41ea-bbe6-d28cb083fd78",
+      "segmentStartTime": "13:30",
+      "segmentEndTime": "14:00",
+      "patientName": "Cindy",
+      "patientPhone": "+0 123 456 7890",
+      "createdAt": "2025-11-02T12:26:16.303Z",
+      "status": "Completed"
+    },
+    {
+      "id": "a25da778-3346-49c4-b142-d0815020c0aa",
+      "slotId": "f30a9954-2571-45ba-a7c1-700d026e54c4",
+      "segmentStartTime": "14:30",
+      "segmentEndTime": "15:00",
+      "patientName": "James",
+      "patientPhone": "+8 666 555 3333",
+      "createdAt": "2025-11-02T13:14:18.192Z",
+      "status": "Scheduled"
+    }
+  ]
+}

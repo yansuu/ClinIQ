@@ -1,0 +1,199 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: #52606d;
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: #fff4e6;
+  color: #ad5900;
+  border: 1px solid #ffd8a8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.appointmentsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-left: 0.75rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.fieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldRowTopRow,
+.fieldRowBottomRow {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.fieldRowBottomRow {
+  justify-content: stretch;
+}
+
+.fieldRow label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.fieldRowBottomRow label {
+  flex: 1;
+}
+
+.fieldRowBottomRow label input {
+  width: 100%;
+}
+
+.fieldRowTopRow label input {
+  width: 100%;
+}
+
+.fieldRowBottomRow label:first-child input {
+  margin-right: 0.5rem;
+}
+
+.fieldRowBottomRow label:last-child input {
+  margin-left: 0.5rem;
+}
+
+input,
+select {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #cbd2d9;
+  font-size: 0.95rem;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #4f46e5;
+  color: #fff;
+}
+
+button:disabled {
+  background-color: #9aa5b1;
+}
+
+.secondaryButton {
+  background-color: #e4e7eb;
+  color: #102a43;
+}
+
+.dangerButton {
+  background-color: #d64545;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.listItem {
+  padding: 0.75rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.listContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #829ab1;
+}
+
+.sectionTitle {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+  color: #243b53;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .appointmentsColumn {
+    margin-top: 1.5rem;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .fieldRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .fieldRow label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .appointmentsColumn {
+    order: 2;
+  }
+
+  .listContent {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
