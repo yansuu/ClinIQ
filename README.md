@@ -1,101 +1,101 @@
 ## ClinIQ Monorepo
 
-ClinIQ 是一个面向单人诊所的预约管理系统，包含 Express 后端 API、React 前端 SPA 以及共享类型定义。此仓库采用 npm workspaces 组织，前后端共享同一份 `@cliniq/shared` 包中的实体类型。
+ClinIQ is a lightweight scheduling system for solo doctors. The repository is organised as an npm workspace and contains an Express API, a React SPA, and a shared package that holds the TypeScript domain types consumed by both apps.
 
-### 仓库结构
+### Repository structure
 
-- `apps/backend`：基于 Express 的 REST API，提供公开预约和医生管理接口，数据持久化存储在 `apps/backend/data/db.json`。
-- `apps/frontend`：基于 Vite + React + TanStack Query 的单页应用，包含预约页面和医生控制台。
-- `packages/shared`：TypeScript 类型定义，供前后端引用。
+- `apps/backend`: Express REST API that powers public booking and doctor management endpoints. Persistence is handled by a simple JSON file at `apps/backend/data/db.json`.
+- `apps/frontend`: Vite + React SPA with public booking and doctor dashboard flows, powered by TanStack Query.
+- `packages/shared`: Shared TypeScript types for appointments, availability slots, and related domain objects.
 
-### 前置条件
+### Prerequisites
 
-- Node.js >= 20（建议使用 `corepack enable` 并保持 npm 同步更新）。
+- Node.js ≥ 20 (enable Corepack so npm versions stay in sync).
 
-### 安装依赖
+### Installation
 
 ```bash
 npm install
 ```
 
-所有 Workspace 的依赖会一次性装好。
+All workspace dependencies are installed in one go.
 
-### 环境变量
+### Environment variables
 
-**后端 (`apps/backend/.env`)**
+**Backend (`apps/backend/.env`)**
 
-- `PORT`（可选，默认 `4000`）：HTTP 监听端口。
-- `DOCTOR_ACCESS_TOKEN`（可选，默认 `doctor-secret`）：医生端访问令牌，前端需要携带在 `x-cliniq-admin-token` 头中。
-- `CORS_ORIGIN`（可选，默认 `*`）：允许的跨域来源。
+- `PORT` (optional, default `4000`): HTTP port for the API server.
+- `DOCTOR_ACCESS_TOKEN` (optional, default `doctor-secret`): token required for doctor endpoints; the frontend forwards it in the `x-cliniq-admin-token` header.
+- `CORS_ORIGIN` (optional, default `*`): allowed CORS origin.
 
-**前端 (`apps/frontend/.env.local`)**
+**Frontend (`apps/frontend/.env.local`)**
 
-- `VITE_API_BASE_URL`：指向后端服务的基础地址，例如 `http://localhost:4000`。
-- `VITE_DOCTOR_TOKEN`：与后端 `DOCTOR_ACCESS_TOKEN` 保持一致，用于医生控制台请求带上正确的令牌；未设置时医生操作会被禁用。
+- `VITE_API_BASE_URL`: base URL of the backend, e.g. `http://localhost:4000`.
+- `VITE_DOCTOR_TOKEN`: must match `DOCTOR_ACCESS_TOKEN` so doctor actions are enabled. When unset these flows are read-only.
 
-### 常用脚本
+### Workspace scripts
 
-| 命令 | 说明 |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | 并行启动后端（监听 `PORT`）和前端 Vite 开发服务器。|
-| `npm run test` | 依次运行所有 Workspace 的测试。前端使用 Vitest，后端使用 Jest。|
-| `npm run test -- --run` | 仅在前端跑一次 Vitest（避免 watch 模式悬挂）。|
-| `npm run build` | 为所有 Workspace 执行构建，前端输出到 `apps/frontend/dist`。|
-| `npm run lint` | 通过根目录 ESLint 配置 lint 所有子项目。|
+| `npm run dev` | Start backend (Express) and frontend (Vite) concurrently. |
+| `npm run test` | Run all workspace tests (Jest for backend, Vitest for frontend). |
+| `npm run test -- --run` | Run frontend Vitest suite once (skip watch mode). |
+| `npm run build` | Build all workspaces; frontend assets output to `apps/frontend/dist`. |
+| `npm run lint` | Lint all workspaces via the root ESLint config. |
 
-各子工程还有独立脚本，可通过 `npm run <script> --workspace=@cliniq/<name>` 调用。
+Each workspace also exposes its own scripts; call them with `npm run <script> --workspace=@cliniq/<name>`.
 
-### 运行开发环境
+### Local development
 
-1. 在后端和前端目录分别准备 `.env` 文件（见上）。
-2. 执行 `npm run dev`。后端默认提供 `http://localhost:4000/health` 健康检查，前端默认在 `http://localhost:5173` 启动。
-3. 打开浏览器体验：
-   - `/book`：公开预约表单，按日期和时间段列出可预约的空档。
-   - `/doctor`：医生控制台，可创建/编辑/删除可用时段，并管理预约状态（需要 `VITE_DOCTOR_TOKEN`）。
+1. Create the `.env` files for backend and frontend as listed above.
+2. Run `npm run dev`. The backend exposes `http://localhost:4000/health`, the frontend runs at `http://localhost:5173`.
+3. In the browser:
+   - `/book`: public booking form sorted by availability.
+   - `/doctor`: doctor dashboard for managing availability and appointments (requires `VITE_DOCTOR_TOKEN`).
 
-> 医生端可以发布任意以 30 分钟为单位的时间窗口（例如 10:00-15:00），公开预约页面会将其拆分成一个个 30 分钟的可预约段供患者选择。
+> Doctors can publish availability windows of any length (in 30-minute increments, e.g. 10:00-15:00). The public booking page converts them into 30-minute bookable segments.
 
-### 构建与部署
+### Build & deploy
 
 ```bash
 npm run build
 ```
 
-- 后端 TypeScript 会编译到 `apps/backend/dist`（由 `tsc` 处理），产出的 JavaScript 可由任意 Node 20 环境直接运行： `node dist/index.js`。
-- 前端打包结果在 `apps/frontend/dist`，可以部署到任意静态资源服务。
+- Backend TypeScript compiles with `tsc -p apps/backend/tsconfig.build.json`, outputting to `apps/backend/dist`. Deploy by running `node dist/index.js` on Node 20.
+- Frontend bundles via Vite; distribute `apps/frontend/dist` on any static host.
 
-### 测试
+### Testing
 
-- 后端：`npm run test --workspace=@cliniq/backend`（Jest，内置内存数据库并在 `tests/` 下覆盖预约与时段逻辑）。
-- 前端：`npm run test --workspace=@cliniq/frontend -- --run`（Vitest + @testing-library/react，目前覆盖预约成功流程）。
+- Backend: `npm run test --workspace=@cliniq/backend` (Jest, with isolated JSON persistence per test via `resetDatabase`).
+- Frontend: `npm run test --workspace=@cliniq/frontend -- --run` (Vitest + Testing Library; currently covers the booking happy path).
 
-建议在修改 API、状态管理或 UI 后扩充对应测试用例，再运行 `npm run test` 确认全部通过。
+Add additional tests when modifying APIs, React Query flows, or UI edge cases, then run `npm run test` to ensure the suite stays green.
 
-### API 概览
+### API overview
 
-所有响应均为 JSON。
+Every endpoint returns JSON.
 
-**公共接口** (`/api/public`)
+**Public (`/api/public`)**
 
-- `GET /availability`：列出可预约时段（会过滤掉已被“Scheduled”预约占用的 slot）。
-- `POST /appointments`：创建预约，body 需包含 `slotId`, `patientName`, `patientPhone`。
+- `GET /availability`: list available segments (scheduled appointments removed).
+- `POST /appointments`: create an appointment (`slotId`, `startTime`, `patientName`, `patientPhone`).
 
-**医生接口** (`/api/doctor`，需要 `x-cliniq-admin-token` 请求头)
+**Doctor (`/api/doctor`, requires `x-cliniq-admin-token`)**
 
-- `GET /availability`：列出全部可用时段。
-- `POST /availability`：创建时段。
-- `PUT /availability/:id`：更新时段。
-- `DELETE /availability/:id`：删除时段。
-- `GET /appointments`：列出全部预约及关联时段。
-- `PATCH /appointments/:id/status`：更新预约状态（`Scheduled` / `Completed` / `No-show`）。
+- `GET /availability`: list all availability slots.
+- `POST /availability`: create a slot.
+- `PUT /availability/:id`: update a slot.
+- `DELETE /availability/:id`: delete a slot.
+- `GET /appointments`: list appointments with slot details.
+- `PATCH /appointments/:id/status`: update status (`Scheduled`, `Completed`, `No-show`).
 
-### 数据存储
+### Data storage
 
-后端使用 `apps/backend/data/db.json` 作为轻量持久化文件。首次运行会自动创建目录与文件；在测试中会自动重置。部署时可替换为持久卷或改造成数据库驱动。
+The backend uses `apps/backend/data/db.json` as a simple persistent store. The file is auto-created on first run and reset during tests. For production use, swap this out for a proper database or mount it on persistent storage.
 
-### 后续改进建议
+### Roadmap ideas
 
-- 扩展前端测试覆盖更多状态（loading、错误处理、医生控制台 CRUD）。
-- 将数据层抽象成可替换接口，便于迁移到真正的数据库。
-- 增加端到端测试（Playwright/Cypress）验证完整预约流程。
+- Expand frontend tests to cover loading/error states and doctor dashboard CRUD paths.
+- Abstract the persistence layer to make migrations to real databases straightforward.
+- Add end-to-end coverage (Playwright/Cypress) for full booking flows.
 
